@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Router as WouterRouter, Switch, Route } from "wouter";
 import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -362,13 +362,15 @@ function RouterContent() {
 
 function Router() {
   return (
-    <RouteErrorBoundary>
-      <GameProvider>
-        <Suspense fallback={<LoadingSplash />}>
-          <RouterContent />
-        </Suspense>
-      </GameProvider>
-    </RouteErrorBoundary>
+    <WouterRouter base={window.location.pathname.startsWith("/universe-sgw") ? "/universe-sgw" : ""}>
+      <RouteErrorBoundary>
+        <GameProvider>
+          <Suspense fallback={<LoadingSplash />}>
+            <RouterContent />
+          </Suspense>
+        </GameProvider>
+      </RouteErrorBoundary>
+    </WouterRouter>
   );
 }
 
