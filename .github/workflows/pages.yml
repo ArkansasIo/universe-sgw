@@ -31,12 +31,21 @@ jobs:
         run: npm ci
 
       - name: Build browser application
-        run: npx vite build --config vite.config.ts --base=/
+        shell: bash
+        run: |
+          # A custom domain serves from /; the github.io project URL needs its repository prefix.
+          if [[ -f CNAME ]]; then
+            PAGES_BASE="/"
+          else
+            PAGES_BASE="/${GITHUB_REPOSITORY#*/}/"
+          fi
+          npx vite build --config vite.config.ts --base="$PAGES_BASE"
 
       - name: Prepare Pages artifact
         run: |
-          test -f dist/public/index.html
+          test -s dist/public/index.html
           cp dist/public/index.html dist/public/404.html
+          if [[ -f CNAME ]]; then cp CNAME dist/public/CNAME; fi
           touch dist/public/.nojekyll
 
       - name: Upload Pages artifact
