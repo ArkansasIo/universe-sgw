@@ -155,13 +155,18 @@ class RouteErrorBoundary extends Component<
   render() {
     if (this.state.error) {
       return (
-        <div className="min-h-screen bg-slate-950 px-6 py-16 text-center text-slate-100">
-          <h1 className="text-2xl font-bold">Settings could not be loaded</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">Refresh the page to retry loading this screen.</p>
+        <main role="alert" className="min-h-screen bg-slate-950 px-6 py-16 text-center text-slate-100">
+          <h1 className="text-2xl font-bold">Universe Empires could not start</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-300">
+            The application encountered a startup error. Reload the page; if it continues, check the browser console for the technical details.
+          </p>
+          <pre className="mx-auto mt-4 max-w-3xl overflow-auto whitespace-pre-wrap rounded-lg border border-slate-700 bg-slate-900 p-4 text-left text-xs text-rose-200">
+            {this.state.error.message}
+          </pre>
           <button type="button" className="mt-6 rounded-md bg-cyan-500 px-4 py-2 font-semibold text-slate-950" onClick={() => window.location.reload()}>
-            Reload Settings
+            Reload application
           </button>
-        </div>
+        </main>
       );
     }
 
@@ -357,13 +362,13 @@ function RouterContent() {
 
 function Router() {
   return (
-    <GameProvider>
-      <RouteErrorBoundary>
+    <RouteErrorBoundary>
+      <GameProvider>
         <Suspense fallback={<LoadingSplash />}>
           <RouterContent />
         </Suspense>
-      </RouteErrorBoundary>
-    </GameProvider>
+      </GameProvider>
+    </RouteErrorBoundary>
   );
 }
 
