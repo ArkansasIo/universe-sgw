@@ -33,13 +33,8 @@ jobs:
       - name: Build browser application
         shell: bash
         run: |
-          # A custom domain serves from /; the github.io project URL needs its repository prefix.
-          if [[ -f CNAME ]]; then
-            PAGES_BASE="/"
-          else
-            PAGES_BASE="/${GITHUB_REPOSITORY#*/}/"
-          fi
-          npx vite build --config vite.config.ts --base="$PAGES_BASE"
+          # Relative asset URLs work on both the custom domain root and the github.io project path.
+          npx vite build --config vite.config.ts --base="./"
 
       - name: Prepare Pages artifact
         run: |
